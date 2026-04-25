@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0F2944" />
+<title>Promptomize — Supervised prompt rewriter for any LLM | Viral Ventures</title>
+<meta name="description" content="Promptomize is a supervised model that rewrites prompts for any frozen LLM, lifting accuracy by 35% on average across reasoning, code, and structured-extraction benchmarks." />
+<meta name="author" content="Justin Williams · Viral Ventures LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://viralventures.dev/products/promptomize.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Promptomize — Supervised prompt rewriter for any LLM | Viral Ventures" />
+<meta property="og:description" content="Promptomize is a supervised model that rewrites prompts for any frozen LLM, lifting accuracy by 35% on average across reasoning, code, and structured-extraction benchmarks." />
+<meta property="og:url" content="https://viralventures.dev/products/promptomize.html" />
+<meta property="og:image" content="https://viralventures.dev/assets/vv-logo.png" />
+<meta property="og:site_name" content="Viral Ventures" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Promptomize — Supervised prompt rewriter for any LLM | Viral Ventures" />
+<meta name="twitter:description" content="Promptomize is a supervised model that rewrites prompts for any frozen LLM, lifting accuracy by 35% on average across reasoning, code, and structured-extraction benchmarks." />
+<meta name="twitter:image" content="https://viralventures.dev/assets/vv-logo.png" />
+<link rel="icon" type="image/png" href="../assets/vv-logo.png" />
+<link rel="apple-touch-icon" href="../assets/vv-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../vv.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Promptomize","description":"Promptomize is a supervised model that rewrites prompts for any frozen LLM, lifting accuracy by 35% on average across reasoning, code, and structured-extraction benchmarks.","applicationCategory":"BusinessApplication","operatingSystem":"iOS","creator":{"@type":"Organization","name":"Viral Ventures LLC"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" role="banner">
+  <div class="topbar__inner">
+    <a href="../index.html" class="brand" aria-label="Viral Ventures home">
+      <img src="../assets/vv-logo.png" alt="" class="brand__mark--img" width="160" height="32" />
+    </a>
+    <nav class="topbar__nav" aria-label="Primary">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a href="../index.html#contact" class="topbar__cta">
+      <span class="topbar__cta__dot" aria-hidden="true"></span>
+      Start a project
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" id="menu-toggle">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+  <a href="../index.html#products">Products</a>
+  <a href="../index.html#services">Services</a>
+  <a href="../index.html#process">Process</a>
+  <a href="../index.html#writing">Writing</a>
+  <a href="../index.html#contact">Contact</a>
+</nav>
+<main id="main">
+  <article class="article">
+    <div class="article__kicker">Product · 01 / Machine learning</div>
+    <h1 class="article__h1">Promptomize.</h1>
+    <p class="article__lede">A supervised rewriter that makes any LLM 35% more accurate.</p>
+    <div class="article__meta">
+      <span><b style="color: var(--accent); font-weight: 600; font-family: var(--font-display); font-size: 14px;">+35%</b>&nbsp;&middot;&nbsp;Avg accuracy lift</span><span><b style="color: var(--accent); font-weight: 600; font-family: var(--font-display); font-size: 14px;">18k</b>&nbsp;&middot;&nbsp;Training tuples</span><span><b style="color: var(--accent); font-weight: 600; font-family: var(--font-display); font-size: 14px;">1.2k★</b>&nbsp;&middot;&nbsp;GitHub stars</span><span><b style="color: var(--accent); font-weight: 600; font-family: var(--font-display); font-size: 14px;"><60ms</b>&nbsp;&middot;&nbsp;Rewrite latency p95</span>
+    </div>
+    <div style="margin-bottom: 60px;"><div style="background: radial-gradient(circle at 50% 50%, #1a1a25, #0E0E0E); display:flex; align-items:center; justify-content:center; aspect-ratio: 4/5; border-radius: 6px; overflow: hidden;"><img src="../assets/logo-promptomize.png" alt="Promptomize sparkle mark" loading="lazy" style="width:50%; mix-blend-mode:screen; filter: drop-shadow(0 0 30px rgba(198,242,78,0.5));" /></div></div>
+    <div class="article__body">
+      <h2>The problem</h2>
+<p>Most teams using an LLM in production are leaving accuracy on the table because the prompts they ship were written by a human, once, in a rush. The model is capable of more — but the prompt is the ceiling. Existing tooling helps you <strong>track</strong> prompts. Almost nothing helps you <strong>improve</strong> them.</p>
+<h2>The product</h2>
+<p>Promptomize is a supervised model trained on 18,000 (input, weak prompt, strong prompt, eval-score) tuples. Given a frozen base prompt and a small held-out evaluation set, it rewrites the prompt and reports the projected lift before you ever push it to production.</p>
+<h2>How it works</h2>
+<ul><li><strong>Ingestion.</strong> You provide a base prompt and 20–200 evaluation examples (input + golden output).</li>
+<li><strong>Rewriting.</strong> The Promptomize model produces 8 candidate rewrites with diverse strategies — chain-of-thought, role priming, format scaffolding, decomposition.</li>
+<li><strong>Evaluation.</strong> Each candidate is scored against your held-out set on the target backend (GPT, Claude, Gemini, open-weight).</li>
+<li><strong>Selection.</strong> The best variant is returned with a confidence interval and a delta against your baseline.</li></ul>
+<h2>Results</h2>
+<p>Across our internal benchmark suite — 14 tasks spanning reasoning, code generation, classification, and structured extraction — Promptomize lifts accuracy by an average of 35% versus the human baseline. The largest wins are on structured-extraction tasks (+58% F1 on financial-table extraction). The smallest wins are on creative writing, where evaluation is noisier.</p>
+<h2>Stack</h2>
+<ul><li>Training: PyTorch, Lightning, DeepSpeed on 8×A100.</li>
+<li>Backend: Modal for GPU rewrite endpoints, Postgres for tuples & evals, Redis for the rewrite cache.</li>
+<li>Frontend: Next.js 15 App Router, React Server Components, Tailwind, shadcn/ui.</li>
+<li>Eval harness: a custom multi-backend runner with deterministic sampling and per-task scoring.</li></ul>
+<h2>Status</h2>
+<p>Promptomize is in private beta with 14 paying teams. The hosted product is closed-loop with a self-hosted CLI on the way for teams that need to keep prompts and evals on-prem. Expected GA: Q3 2026.</p>
+    </div>
+    <a href="../index.html#products" class="article__back">← All products</a>
+  </article>
+</main>
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="../assets/vv-logo.png" alt="Viral Ventures" style="height: 120px; width: auto; max-width: 220px; object-fit: contain; object-position: left top;" />
+      <div class="footer__brand__sub">A studio for software that ships · Est. 2021</div>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Studio</div>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#writing">Writing</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Connect</div>
+      <a href="mailto:hello@viralventures.dev">hello@viralventures.dev</a>
+      <a href="https://github.com/jwillz7667">GitHub</a>
+      <a href="../index.html#contact">Start a project</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Studio</div>
+      <a href="#">Minneapolis · MN</a>
+      <a href="#">America/Chicago</a>
+      <a href="#">Q3 — 1 of 2 slots</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 Viral Ventures LLC</span>
+    <span>Principal · Justin Williams</span>
+    <span>v2.0.0 — Apr 2026</span>
+  </div>
+</footer>
+<script>
+(function() {
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('mobile-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }));
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('reveal--in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

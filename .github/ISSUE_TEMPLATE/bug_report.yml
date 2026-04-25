@@ -1,0 +1,58 @@
+name: Bug report
+description: Something on the live site or in the repo is broken.
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Security issues should not be filed here — see [SECURITY.md](../SECURITY.md).
+
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: URL or file path where you saw the bug.
+      placeholder: https://viralventures.dev/products/promptomize
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Numbered steps. The smaller and more deterministic, the better.
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. Observe …
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: Browser, OS, device, viewport width.
+      placeholder: Chrome 124 on macOS 14, 1440px wide
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Console errors, screenshots, network HAR, anything else.

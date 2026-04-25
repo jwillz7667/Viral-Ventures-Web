@@ -1,0 +1,26 @@
+node_modules/
+.vercel/
+.next/
+dist/
+build/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+assets/
+uploads/
+scraps/
+debug/
+*.min.js
+*.min.css
+# Hand-authored prototypes — formatting them would churn the entire diff history.
+index.html
+jw.html
+products/
+writing/
+404.html
+privacy.html
+terms.html
+vv.css
+styles.css
+portfolio.js
+ios-frame.jsx

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /uploads/
+Disallow: /scraps/
+Disallow: /debug/
+Disallow: /api/
+
+Sitemap: https://viralventures.dev/sitemap.xml

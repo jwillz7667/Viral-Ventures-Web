@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0F2944" />
+<title>Two SwiftUI patterns that survive a year in production | Viral Ventures</title>
+<meta name="description" content="Two patterns I keep reaching for after shipping CarCampro and ProEstimate AI: the Coordinator-View split and the Reducer-Action store." />
+<meta name="author" content="Justin Williams · Viral Ventures LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://viralventures.dev/writing/swiftui-patterns-survive.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Two SwiftUI patterns that survive a year in production | Viral Ventures" />
+<meta property="og:description" content="Two patterns I keep reaching for after shipping CarCampro and ProEstimate AI: the Coordinator-View split and the Reducer-Action store." />
+<meta property="og:url" content="https://viralventures.dev/writing/swiftui-patterns-survive.html" />
+<meta property="og:image" content="https://viralventures.dev/assets/vv-logo.png" />
+<meta property="og:site_name" content="Viral Ventures" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Two SwiftUI patterns that survive a year in production | Viral Ventures" />
+<meta name="twitter:description" content="Two patterns I keep reaching for after shipping CarCampro and ProEstimate AI: the Coordinator-View split and the Reducer-Action store." />
+<meta name="twitter:image" content="https://viralventures.dev/assets/vv-logo.png" />
+<link rel="icon" type="image/png" href="../assets/vv-logo.png" />
+<link rel="apple-touch-icon" href="../assets/vv-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../vv.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Two SwiftUI patterns that survive a year in production.","description":"Two patterns I keep reaching for after shipping CarCampro and ProEstimate AI: the Coordinator-View split and the Reducer-Action store.","author":{"@type":"Person","name":"Justin Williams"},"publisher":{"@type":"Organization","name":"Viral Ventures LLC"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" role="banner">
+  <div class="topbar__inner">
+    <a href="../index.html" class="brand" aria-label="Viral Ventures home">
+      <img src="../assets/vv-logo.png" alt="" class="brand__mark--img" width="160" height="32" />
+    </a>
+    <nav class="topbar__nav" aria-label="Primary">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a href="../index.html#contact" class="topbar__cta">
+      <span class="topbar__cta__dot" aria-hidden="true"></span>
+      Start a project
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" id="menu-toggle">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+  <a href="../index.html#products">Products</a>
+  <a href="../index.html#services">Services</a>
+  <a href="../index.html#process">Process</a>
+  <a href="../index.html#writing">Writing</a>
+  <a href="../index.html#contact">Contact</a>
+</nav>
+<main id="main">
+  <article class="article">
+    <div class="article__kicker">Essay · Sep 2025 · 6 min read</div>
+    <h1 class="article__h1">Two SwiftUI patterns that survive a year in production.</h1>
+    <p class="article__lede">After shipping two iOS apps in SwiftUI and maintaining them for over a year, two patterns kept earning their keep. Everything else I tried, I eventually deleted.</p>
+    <div class="article__meta">
+      <span>By Justin Williams</span>
+      <span>·</span>
+      <span>Viral Ventures</span>
+    </div>
+    <div class="article__body">
+      <p>SwiftUI tutorials show you eight ways to do every common task. They don&rsquo;t tell you which of the eight survive contact with a real codebase that gets edited every week for a year. After shipping CarCampro (15 months in production) and ProEstimate AI (since February), here&rsquo;s what I keep reaching for, and what I quietly deleted.</p>
+
+<h2>1. The Coordinator&ndash;View split</h2>
+
+<p>Every screen in my apps is two files: <code>FooView.swift</code> and <code>FooCoordinator.swift</code>.</p>
+
+<p><strong>The view</strong> is pure SwiftUI: no <code>Task</code>, no network calls, no navigation logic, no business decisions. It takes a coordinator, reads from it via <code>@ObservedObject</code>, and calls methods on it for every user action. The view&rsquo;s job is to render and forward.</p>
+
+<p><strong>The coordinator</strong> is an <code>@MainActor class</code> conforming to <code>ObservableObject</code>. It owns the screen&rsquo;s state, performs all async work, decides what to navigate to next, and handles errors. It depends on services injected through its initializer &mdash; never a singleton, never an environment lookup.</p>
+
+<pre><code>@MainActor
+final class TonightModeCoordinator: ObservableObject {
+  @Published var sites: [Site] = []
+  @Published var loadingState: LoadingState = .idle
+
+  private let siteService: SiteServicing
+  private let location: LocationProviding
+
+  init(siteService: SiteServicing, location: LocationProviding) {
+    self.siteService = siteService
+    self.location = location
+  }
+
+  func onAppear() async { ... }
+  func didTapSite(_ site: Site) { ... }
+}</code></pre>
+
+<p>Why this survives: it lets me write the entire screen&rsquo;s logic in a class I can unit-test without ever launching SwiftUI. SwiftUI is famously hard to test. Coordinators are not. The day I had a coordinator with full unit-test coverage was the day I stopped fearing SwiftUI refactors.</p>
+
+<h2>2. The Reducer&ndash;Action store (lite)</h2>
+
+<p>For screens with non-trivial state &mdash; a multi-step form, a paginated feed, a checkout flow &mdash; coordinators alone weren&rsquo;t enough. Mutations spread out and tangled. The reducer pattern fixed it without the full ceremony of a Redux-style framework.</p>
+
+<p>The shape:</p>
+
+<pre><code>enum CheckoutAction {
+  case userTappedPay
+  case paymentSucceeded(receipt: Receipt)
+  case paymentFailed(error: PaymentError)
+  case retry
+}
+
+struct CheckoutState {
+  var step: Step = .summary
+  var paymentInProgress = false
+  var error: PaymentError? = nil
+}
+
+@MainActor
+final class CheckoutStore: ObservableObject {
+  @Published private(set) var state = CheckoutState()
+
+  func send(_ action: CheckoutAction) { ... }
+}</code></pre>
+
+<p>Every state change goes through <code>send</code>. The state is read-only from outside the store. The reducer body in <code>send</code> is a single function with no surprises &mdash; you can read it top to bottom and know every transition the screen can make.</p>
+
+<p>Why this survives: it makes the screen&rsquo;s state machine <em>visible</em>. When I come back to a complex screen six months later, the reducer tells me everything that can happen. Compare that to a coordinator with twenty methods that each mutate two properties &mdash; that&rsquo;s a state machine too, but a hidden one.</p>
+
+<h2>What I deleted</h2>
+
+<h3>The Environment-everywhere pattern</h3>
+
+<p>For about three months in 2024 I was injecting services through <code>.environment(\.serviceContainer, ...)</code>. It felt clean. Then I had to refactor the service container, and every screen in the app that read it broke at runtime instead of compile-time. The compiler is the most loyal collaborator on a solo project. I let it back in. Services now go through coordinator initializers, period.</p>
+
+<h3>Lots of <code>@StateObject</code> at the leaf</h3>
+
+<p>I had been creating coordinators inside leaf views with <code>@StateObject</code>. This made them un-testable from the parent and impossible to mock. Now coordinators are created at the screen-root level and passed in. The leaf view doesn&rsquo;t own anything that has external dependencies.</p>
+
+<h3>Combine for everything</h3>
+
+<p>Combine is fine for AsyncSequence-shaped concerns: a stream of CLLocation updates, a websocket. For everything else, async/await + AsyncStream is clearer, easier to debug, and doesn&rsquo;t leak. I removed Combine from CarCampro&rsquo;s app layer entirely about a year ago. Net positive.</p>
+
+<h2>The thread that runs through both</h2>
+
+<p>Both surviving patterns share a property: they push business logic <strong>out of the view</strong> into something testable. SwiftUI views are great at rendering. They are not great at being reasoned about, refactored, or tested. The patterns that earned their keep over twelve months are the ones that minimize how much logic ends up trapped in the view layer.</p>
+
+<p>If you find yourself writing complicated <code>onChange</code> closures or branching <code>NavigationStack</code> destinations from inside a view body, that&rsquo;s the smell. Pull it into a coordinator or a store. Future you will thank present you.</p>
+    </div>
+    <a href="../index.html#writing" class="article__back">← All writing</a>
+  </article>
+</main>
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="../assets/vv-logo.png" alt="Viral Ventures" style="height: 120px; width: auto; max-width: 220px; object-fit: contain; object-position: left top;" />
+      <div class="footer__brand__sub">A studio for software that ships · Est. 2021</div>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Studio</div>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#writing">Writing</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Connect</div>
+      <a href="mailto:hello@viralventures.dev">hello@viralventures.dev</a>
+      <a href="https://github.com/jwillz7667">GitHub</a>
+      <a href="../index.html#contact">Start a project</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Studio</div>
+      <a href="#">Minneapolis · MN</a>
+      <a href="#">America/Chicago</a>
+      <a href="#">Q3 — 1 of 2 slots</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 Viral Ventures LLC</span>
+    <span>Principal · Justin Williams</span>
+    <span>v2.0.0 — Apr 2026</span>
+  </div>
+</footer>
+<script>
+(function() {
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('mobile-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }));
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('reveal--in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

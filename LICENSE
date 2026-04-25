@@ -1,0 +1,31 @@
+Copyright (c) 2026 Viral Ventures LLC. All rights reserved.
+
+This repository contains proprietary source code, design assets, and copy belonging
+to Viral Ventures LLC ("the Company"). It is published in a public source
+control system for transparency and operational convenience only — publication
+does not grant any license.
+
+Unless you have received express, written permission from the Company:
+
+  1. You may not copy, modify, merge, publish, distribute, sublicense, or sell
+     any portion of this repository, in source or binary form.
+  2. You may not use the Viral Ventures name, logo, or other trademarks, whether
+     registered or unregistered, in any derivative work.
+  3. You may not deploy this code, in whole or in part, to a public-facing system
+     under your own brand or anyone else's.
+
+You may, without prior permission:
+
+  - Read the source code for personal study.
+  - Reference small, attributed snippets in technical writing or talks.
+  - Submit issues or pull requests to this repository under the terms of
+     CONTRIBUTING.md (which assigns submitted contributions to the Company).
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING
+FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+
+For licensing inquiries: hello@viralventures.dev

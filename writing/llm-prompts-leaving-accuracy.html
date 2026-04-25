@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0F2944" />
+<title>Why your LLM prompts are leaving 35% on the floor | Viral Ventures</title>
+<meta name="description" content="A pragmatic look at why hand-written prompts under-perform, and a four-step process for systematic prompt improvement." />
+<meta name="author" content="Justin Williams · Viral Ventures LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://viralventures.dev/writing/llm-prompts-leaving-accuracy.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Why your LLM prompts are leaving 35% on the floor | Viral Ventures" />
+<meta property="og:description" content="A pragmatic look at why hand-written prompts under-perform, and a four-step process for systematic prompt improvement." />
+<meta property="og:url" content="https://viralventures.dev/writing/llm-prompts-leaving-accuracy.html" />
+<meta property="og:image" content="https://viralventures.dev/assets/vv-logo.png" />
+<meta property="og:site_name" content="Viral Ventures" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Why your LLM prompts are leaving 35% on the floor | Viral Ventures" />
+<meta name="twitter:description" content="A pragmatic look at why hand-written prompts under-perform, and a four-step process for systematic prompt improvement." />
+<meta name="twitter:image" content="https://viralventures.dev/assets/vv-logo.png" />
+<link rel="icon" type="image/png" href="../assets/vv-logo.png" />
+<link rel="apple-touch-icon" href="../assets/vv-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../vv.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why your LLM prompts are leaving 35% on the floor.","description":"A pragmatic look at why hand-written prompts under-perform, and a four-step process for systematic prompt improvement.","author":{"@type":"Person","name":"Justin Williams"},"publisher":{"@type":"Organization","name":"Viral Ventures LLC"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" role="banner">
+  <div class="topbar__inner">
+    <a href="../index.html" class="brand" aria-label="Viral Ventures home">
+      <img src="../assets/vv-logo.png" alt="" class="brand__mark--img" width="160" height="32" />
+    </a>
+    <nav class="topbar__nav" aria-label="Primary">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a href="../index.html#contact" class="topbar__cta">
+      <span class="topbar__cta__dot" aria-hidden="true"></span>
+      Start a project
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" id="menu-toggle">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+  <a href="../index.html#products">Products</a>
+  <a href="../index.html#services">Services</a>
+  <a href="../index.html#process">Process</a>
+  <a href="../index.html#writing">Writing</a>
+  <a href="../index.html#contact">Contact</a>
+</nav>
+<main id="main">
+  <article class="article">
+    <div class="article__kicker">Essay · Feb 2026 · 9 min read</div>
+    <h1 class="article__h1">Why your LLM prompts are leaving 35% on the floor.</h1>
+    <p class="article__lede">A short, opinionated case for treating prompts the way you treat any other piece of production code.</p>
+    <div class="article__meta">
+      <span>By Justin Williams</span>
+      <span>·</span>
+      <span>Viral Ventures</span>
+    </div>
+    <div class="article__body">
+      <p>Most production prompts I see in the wild were written once, by one engineer, in about ninety minutes, on a Tuesday. They&rsquo;ve been in production for fourteen months. Nobody has touched them because nothing is obviously wrong. The model returns plausible answers. The eval suite (if there is one) is green. Tickets close.</p>
+
+<p>This is the steady-state of most LLM features in 2026, and it is leaving an enormous amount of quality on the floor.</p>
+
+<h2>The premise</h2>
+
+<p>The capability of an LLM-backed feature is bounded by two things: the model and the prompt. The industry has spent two years arguing about the model. The prompt has been treated as a configuration value &mdash; a string in a YAML file you change when somebody complains.</p>
+
+<p>That&rsquo;s the wrong abstraction. A prompt is a <strong>program</strong>. It has structure, it has dead branches, it has performance characteristics. It deserves the same scrutiny you&rsquo;d give a function that runs ten thousand times an hour in production. Because it is one.</p>
+
+<blockquote>If a prompt is the function, an evaluation set is the test suite. You wouldn&rsquo;t ship the function without the tests.</blockquote>
+
+<h2>The four moves</h2>
+
+<p>Here&rsquo;s the loop I run, in order, every time I&rsquo;m asked to improve an LLM feature:</p>
+
+<h3>1. Build a real eval set before touching the prompt</h3>
+
+<p>Twenty to two hundred examples. Inputs you actually see. Golden outputs scored by a real human (or, fine, an LLM-as-judge with manual spot-checks). The temptation is to skip this step and just &ldquo;try a few changes.&rdquo; Don&rsquo;t. Without a baseline, you can&rsquo;t tell improvement from noise. You&rsquo;ll spend a week tuning, ship it, and discover at the next outage you&rsquo;re no better than where you started.</p>
+
+<h3>2. Score your current prompt against the set</h3>
+
+<p>This is the most morally clarifying number in the project. <code>72.4%</code> on a 200-example reasoning set is a different problem than <code>91.6%</code> on the same set. The first asks &ldquo;how do I make the model do this <em>at all</em>,&rdquo; the second asks &ldquo;how do I make the model fail less weirdly on edge cases.&rdquo;</p>
+
+<h3>3. Try eight rewrites, not one</h3>
+
+<p>The single most reliable improvement I&rsquo;ve made on prompts is to stop writing one rewrite and start writing eight. Different strategies: chain-of-thought, role priming, format scaffolding, task decomposition, few-shot examples, negative examples, structured output, and a control. Score all eight. Pick the winner.</p>
+
+<p>The winner is rarely the one I would have shipped if I&rsquo;d only written one.</p>
+
+<h3>4. Ship the winner with the eval baked in</h3>
+
+<p>The eval set you built in step one becomes a regression suite. It runs in CI on every prompt change. It runs nightly against the live model in case the provider rolls a silent update. (They do. Constantly.) Without this you are flying blind, and the day will come when you regress 8% overnight and don&rsquo;t notice for three weeks.</p>
+
+<h2>The 35% number</h2>
+
+<p>That&rsquo;s the average accuracy lift across 14 tasks I tested while building Promptomize, a supervised model that automates this loop. Reasoning tasks averaged +28%. Structured extraction averaged +58%. Creative writing averaged closer to +9% &mdash; but creative writing eval is noisier than the others, so I&rsquo;d treat that one with skepticism.</p>
+
+<p>The point isn&rsquo;t the specific number. The point is that the gap is consistently double-digit. If you have an LLM feature in production that hasn&rsquo;t been through this loop, you almost certainly have a double-digit accuracy lift available to you, for the cost of a long afternoon.</p>
+
+<h2>What this isn&rsquo;t</h2>
+
+<p>This isn&rsquo;t about clever prompt-engineering tricks. The biggest wins I see come from <strong>structure</strong> &mdash; clear task definition, explicit output format, careful few-shot selection &mdash; not from magic phrases like &ldquo;take a deep breath&rdquo; or &ldquo;you are a Stanford professor.&rdquo; Those work sometimes. They work less than the YouTube videos suggest.</p>
+
+<p>This also isn&rsquo;t about switching models. Switching from a smaller to a larger model improves things, sure. So does fixing the prompt. The latter is free and doesn&rsquo;t increase your inference bill 8x.</p>
+
+<h2>The takeaway</h2>
+
+<p>If you have an LLM feature in production and you can&rsquo;t name the score it gets on an eval set you control, you have homework to do. The good news is the homework is small, the tooling is mature in 2026, and the upside is large.</p>
+
+<p>The bad news is you&rsquo;ve probably been shipping this feature for a year and a half and didn&rsquo;t know it was bleeding 35% the whole time.</p>
+    </div>
+    <a href="../index.html#writing" class="article__back">← All writing</a>
+  </article>
+</main>
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="../assets/vv-logo.png" alt="Viral Ventures" style="height: 120px; width: auto; max-width: 220px; object-fit: contain; object-position: left top;" />
+      <div class="footer__brand__sub">A studio for software that ships · Est. 2021</div>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Studio</div>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#writing">Writing</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Connect</div>
+      <a href="mailto:hello@viralventures.dev">hello@viralventures.dev</a>
+      <a href="https://github.com/jwillz7667">GitHub</a>
+      <a href="../index.html#contact">Start a project</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Studio</div>
+      <a href="#">Minneapolis · MN</a>
+      <a href="#">America/Chicago</a>
+      <a href="#">Q3 — 1 of 2 slots</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 Viral Ventures LLC</span>
+    <span>Principal · Justin Williams</span>
+    <span>v2.0.0 — Apr 2026</span>
+  </div>
+</footer>
+<script>
+(function() {
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('mobile-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }));
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('reveal--in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

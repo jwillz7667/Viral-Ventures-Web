@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0F2944" />
+<title>RAG without the sales pitch — a production checklist | Viral Ventures</title>
+<meta name="description" content="A no-magic checklist for shipping retrieval-augmented generation systems that actually work in production." />
+<meta name="author" content="Justin Williams · Viral Ventures LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://viralventures.dev/writing/rag-production-checklist.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="RAG without the sales pitch — a production checklist | Viral Ventures" />
+<meta property="og:description" content="A no-magic checklist for shipping retrieval-augmented generation systems that actually work in production." />
+<meta property="og:url" content="https://viralventures.dev/writing/rag-production-checklist.html" />
+<meta property="og:image" content="https://viralventures.dev/assets/vv-logo.png" />
+<meta property="og:site_name" content="Viral Ventures" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="RAG without the sales pitch — a production checklist | Viral Ventures" />
+<meta name="twitter:description" content="A no-magic checklist for shipping retrieval-augmented generation systems that actually work in production." />
+<meta name="twitter:image" content="https://viralventures.dev/assets/vv-logo.png" />
+<link rel="icon" type="image/png" href="../assets/vv-logo.png" />
+<link rel="apple-touch-icon" href="../assets/vv-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../vv.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RAG without the sales pitch.","description":"A no-magic checklist for shipping retrieval-augmented generation systems that actually work in production.","author":{"@type":"Person","name":"Justin Williams"},"publisher":{"@type":"Organization","name":"Viral Ventures LLC"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" role="banner">
+  <div class="topbar__inner">
+    <a href="../index.html" class="brand" aria-label="Viral Ventures home">
+      <img src="../assets/vv-logo.png" alt="" class="brand__mark--img" width="160" height="32" />
+    </a>
+    <nav class="topbar__nav" aria-label="Primary">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a href="../index.html#contact" class="topbar__cta">
+      <span class="topbar__cta__dot" aria-hidden="true"></span>
+      Start a project
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" id="menu-toggle">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+  <a href="../index.html#products">Products</a>
+  <a href="../index.html#services">Services</a>
+  <a href="../index.html#process">Process</a>
+  <a href="../index.html#writing">Writing</a>
+  <a href="../index.html#contact">Contact</a>
+</nav>
+<main id="main">
+  <article class="article">
+    <div class="article__kicker">Essay · Nov 2025 · 11 min read</div>
+    <h1 class="article__h1">RAG without the sales pitch.</h1>
+    <p class="article__lede">Twelve checks that separate a working RAG system from a demo. Nothing here is novel. Most are skipped.</p>
+    <div class="article__meta">
+      <span>By Justin Williams</span>
+      <span>·</span>
+      <span>Viral Ventures</span>
+    </div>
+    <div class="article__body">
+      <p>Every other LinkedIn post in 2025 was a RAG architecture diagram. Most of them are wrong in production. Here&rsquo;s the checklist I run before calling a RAG system done.</p>
+
+<h2>Retrieval</h2>
+
+<h3>1. You measured retrieval recall@k separately from end-to-end accuracy</h3>
+
+<p>If you only have an end-to-end metric, you don&rsquo;t know whether your failures are retrieval failures or generation failures. They have completely different fixes. Build a retrieval-only eval. Score recall@k on documents you marked as the gold answer.</p>
+
+<h3>2. You&rsquo;re using hybrid search, not just dense embeddings</h3>
+
+<p>Embeddings miss exact-match queries (product SKUs, error codes, names with unusual spellings). BM25 catches them. Combine the two. The cheapest 10% accuracy bump in the entire pipeline is adding BM25 alongside whatever dense retriever you started with.</p>
+
+<h3>3. Your chunking strategy is matched to your documents</h3>
+
+<p>Naive 512-token sliding window with 50-token overlap is the default that everyone uses and it&rsquo;s wrong for almost every domain. Code? Chunk by function. Legal? Chunk by clause. Customer support tickets? Chunk by message. The chunking strategy is the single biggest free win in retrieval, and the one most teams skip.</p>
+
+<h3>4. You&rsquo;re reranking</h3>
+
+<p>A cross-encoder reranker on the top 50 results, returning the top 5, is a 15&ndash;30% recall@k improvement on most domains. Cohere and Voyage both have hosted ones. Latency cost: ~80ms. There is no excuse for not having this.</p>
+
+<h2>Generation</h2>
+
+<h3>5. Your prompt explicitly tells the model what to do when retrieval fails</h3>
+
+<p>If retrieval returns nothing relevant, your model will hallucinate. The fix is one sentence in the prompt: &ldquo;If the context does not contain the answer, say <em>I don&rsquo;t know based on the provided documents.</em>&rdquo; Then you score how often it does that vs. inventing things.</p>
+
+<h3>6. Citations are required, not optional</h3>
+
+<p>Every claim in the response cites a chunk by ID. This is a one-line prompt change and it transforms the system from a black box into something you can audit. It also dramatically reduces hallucinations &mdash; the model will not invent a citation as readily as it will invent a fact.</p>
+
+<h3>7. You&rsquo;re using a model the size of the task</h3>
+
+<p>I&rsquo;ve seen teams burn budget on Claude Opus or GPT-4 for what is effectively a structured-extraction task that Claude Haiku does just as well 80% cheaper. Pick the smallest model that hits your eval bar. Re-test quarterly &mdash; smaller models keep getting better.</p>
+
+<h2>Eval</h2>
+
+<h3>8. You have an eval set with at least 100 examples</h3>
+
+<p>Below 100, you can&rsquo;t tell signal from noise on a single percentage-point change. Above 1000, you&rsquo;re paying for diminishing returns on labeling effort. 100&ndash;300 is the sweet spot for most teams.</p>
+
+<h3>9. Your eval includes adversarial examples</h3>
+
+<p>Questions whose answer is &ldquo;the documents don&rsquo;t say.&rdquo; Questions phrased ambiguously. Questions about content that contradicts what&rsquo;s in retrieval. If your eval set is only happy-path, you&rsquo;re measuring the wrong thing.</p>
+
+<h3>10. You run the eval in CI</h3>
+
+<p>Every prompt change. Every retriever change. Every model upgrade. The day you don&rsquo;t catch a 5% regression in CI is the day a customer catches it.</p>
+
+<h2>Operations</h2>
+
+<h3>11. You&rsquo;re logging the full retrieval payload, not just the answer</h3>
+
+<p>When a customer reports a bad answer, you need to be able to reconstruct what the model saw. That means: the query, the embeddings, the chunks retrieved (in order), the reranked order, the final prompt, and the response. All of it. Cheap on disk, priceless when something breaks.</p>
+
+<h3>12. You have a feedback loop from production back into eval</h3>
+
+<p>Bad answers reported by users become entries in your eval set the next week. Without this, your eval set is frozen at the moment you wrote it, and your production traffic has moved on. The loop is what keeps the system useful.</p>
+
+<h2>What I left out</h2>
+
+<p>I deliberately didn&rsquo;t cover: vector database choice (Pinecone, Weaviate, pgvector are all fine for &lt;10M chunks), embedding model choice (start with text-embedding-3-large, switch only when you have a measured reason), or fine-tuning (you almost certainly don&rsquo;t need to). These are the choices that get the LinkedIn posts. They&rsquo;re also the choices that matter least until you&rsquo;ve done the twelve above.</p>
+
+<p>None of this is novel. Most of it is skipped. That&rsquo;s the gap between a RAG demo and a RAG system that ships.</p>
+    </div>
+    <a href="../index.html#writing" class="article__back">← All writing</a>
+  </article>
+</main>
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="../assets/vv-logo.png" alt="Viral Ventures" style="height: 120px; width: auto; max-width: 220px; object-fit: contain; object-position: left top;" />
+      <div class="footer__brand__sub">A studio for software that ships · Est. 2021</div>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Studio</div>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#writing">Writing</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Connect</div>
+      <a href="mailto:hello@viralventures.dev">hello@viralventures.dev</a>
+      <a href="https://github.com/jwillz7667">GitHub</a>
+      <a href="../index.html#contact">Start a project</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Studio</div>
+      <a href="#">Minneapolis · MN</a>
+      <a href="#">America/Chicago</a>
+      <a href="#">Q3 — 1 of 2 slots</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 Viral Ventures LLC</span>
+    <span>Principal · Justin Williams</span>
+    <span>v2.0.0 — Apr 2026</span>
+  </div>
+</footer>
+<script>
+(function() {
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('mobile-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }));
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('reveal--in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0F2944" />
+<title>Page not found | Viral Ventures</title>
+<meta name="description" content="The page you were looking for doesn’t exist." />
+<meta name="author" content="Justin Williams · Viral Ventures LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://viralventures.dev/404.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Page not found | Viral Ventures" />
+<meta property="og:description" content="The page you were looking for doesn’t exist." />
+<meta property="og:url" content="https://viralventures.dev/404.html" />
+<meta property="og:image" content="https://viralventures.dev/assets/vv-logo.png" />
+<meta property="og:site_name" content="Viral Ventures" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Page not found | Viral Ventures" />
+<meta name="twitter:description" content="The page you were looking for doesn’t exist." />
+<meta name="twitter:image" content="https://viralventures.dev/assets/vv-logo.png" />
+<link rel="icon" type="image/png" href="assets/vv-logo.png" />
+<link rel="apple-touch-icon" href="assets/vv-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="vv.css" />
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" role="banner">
+  <div class="topbar__inner">
+    <a href="index.html" class="brand" aria-label="Viral Ventures home">
+      <img src="assets/vv-logo.png" alt="" class="brand__mark--img" width="160" height="32" />
+    </a>
+    <nav class="topbar__nav" aria-label="Primary">
+      <a href="index.html#products">Products</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#writing">Writing</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a href="index.html#contact" class="topbar__cta">
+      <span class="topbar__cta__dot" aria-hidden="true"></span>
+      Start a project
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" id="menu-toggle">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+  <a href="index.html#products">Products</a>
+  <a href="index.html#services">Services</a>
+  <a href="index.html#process">Process</a>
+  <a href="index.html#writing">Writing</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+<main id="main">
+  <section class="notfound">
+    <div class="notfound__code">404</div>
+    <h1 class="article__h1" style="margin: 0;">Page not found.</h1>
+    <p class="article__lede" style="margin: 0 auto;">The link you followed is broken, the page has moved, or it never existed in the first place. The home page is right here.</p>
+    <a href="index.html" class="article__back" style="margin-top: 12px;">← Take me home</a>
+  </section>
+</main>
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="assets/vv-logo.png" alt="Viral Ventures" style="height: 120px; width: auto; max-width: 220px; object-fit: contain; object-position: left top;" />
+      <div class="footer__brand__sub">A studio for software that ships · Est. 2021</div>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Studio</div>
+      <a href="index.html#products">Products</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#writing">Writing</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Connect</div>
+      <a href="mailto:hello@viralventures.dev">hello@viralventures.dev</a>
+      <a href="https://github.com/jwillz7667">GitHub</a>
+      <a href="index.html#contact">Start a project</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Studio</div>
+      <a href="#">Minneapolis · MN</a>
+      <a href="#">America/Chicago</a>
+      <a href="#">Q3 — 1 of 2 slots</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 Viral Ventures LLC</span>
+    <span>Principal · Justin Williams</span>
+    <span>v2.0.0 — Apr 2026</span>
+  </div>
+</footer>
+<script>
+(function() {
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('mobile-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }));
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('reveal--in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

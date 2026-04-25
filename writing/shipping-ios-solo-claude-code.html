@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0F2944" />
+<title>Shipping iOS solo: the Claude Code loop I actually use | Viral Ventures</title>
+<meta name="description" content="A working solo-developer iOS workflow combining Xcode, Claude Code, and a strict definition of done." />
+<meta name="author" content="Justin Williams · Viral Ventures LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://viralventures.dev/writing/shipping-ios-solo-claude-code.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Shipping iOS solo: the Claude Code loop I actually use | Viral Ventures" />
+<meta property="og:description" content="A working solo-developer iOS workflow combining Xcode, Claude Code, and a strict definition of done." />
+<meta property="og:url" content="https://viralventures.dev/writing/shipping-ios-solo-claude-code.html" />
+<meta property="og:image" content="https://viralventures.dev/assets/vv-logo.png" />
+<meta property="og:site_name" content="Viral Ventures" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Shipping iOS solo: the Claude Code loop I actually use | Viral Ventures" />
+<meta name="twitter:description" content="A working solo-developer iOS workflow combining Xcode, Claude Code, and a strict definition of done." />
+<meta name="twitter:image" content="https://viralventures.dev/assets/vv-logo.png" />
+<link rel="icon" type="image/png" href="../assets/vv-logo.png" />
+<link rel="apple-touch-icon" href="../assets/vv-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../vv.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Shipping iOS solo: the Claude Code loop I actually use.","description":"A working solo-developer iOS workflow combining Xcode, Claude Code, and a strict definition of done.","author":{"@type":"Person","name":"Justin Williams"},"publisher":{"@type":"Organization","name":"Viral Ventures LLC"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" role="banner">
+  <div class="topbar__inner">
+    <a href="../index.html" class="brand" aria-label="Viral Ventures home">
+      <img src="../assets/vv-logo.png" alt="" class="brand__mark--img" width="160" height="32" />
+    </a>
+    <nav class="topbar__nav" aria-label="Primary">
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a href="../index.html#contact" class="topbar__cta">
+      <span class="topbar__cta__dot" aria-hidden="true"></span>
+      Start a project
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" id="menu-toggle">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+  <a href="../index.html#products">Products</a>
+  <a href="../index.html#services">Services</a>
+  <a href="../index.html#process">Process</a>
+  <a href="../index.html#writing">Writing</a>
+  <a href="../index.html#contact">Contact</a>
+</nav>
+<main id="main">
+  <article class="article">
+    <div class="article__kicker">Essay · Jan 2026 · 7 min read</div>
+    <h1 class="article__h1">Shipping iOS solo: the Claude Code loop I actually use.</h1>
+    <p class="article__lede">No magic. Just the boring, repeatable workflow that took me from concept to App Store in four months on CarCampro.</p>
+    <div class="article__meta">
+      <span>By Justin Williams</span>
+      <span>·</span>
+      <span>Viral Ventures</span>
+    </div>
+    <div class="article__body">
+      <p>I get this question a lot from indie iOS developers: <em>what does your day-to-day with Claude Code actually look like?</em> The honest answer is &ldquo;not as cinematic as the demos.&rdquo; Here&rsquo;s the actual loop.</p>
+
+<h2>The setup</h2>
+
+<p>Three windows: Xcode, a terminal running <code>claude</code> in the project directory, and a notes file. That&rsquo;s it. No Cursor, no Aider, no agentic IDE. Plain Xcode for Swift, Claude Code for everything else.</p>
+
+<p>I keep a <code>CLAUDE.md</code> at the project root with a 15-line cheat sheet: the architecture, the conventions, the things Claude reliably gets wrong on this codebase, and the test command. Updated every two weeks, ten minutes, never more.</p>
+
+<h2>The loop</h2>
+
+<h3>Plan in a notes file before touching code</h3>
+
+<p>Two paragraphs. What I&rsquo;m building, why, and the smallest end-to-end version that proves it. I write this <em>without</em> Claude. The act of writing forces me to find the load-bearing question. Half the time I find a simpler approach in the second paragraph and don&rsquo;t need the first one.</p>
+
+<h3>Ask Claude for a plan, not code</h3>
+
+<p>I paste my notes into the terminal and ask: <em>&ldquo;Read the relevant files. Don&rsquo;t write code yet. Tell me how you&rsquo;d structure this and what I&rsquo;m missing.&rdquo;</em> Nine times out of ten, the response includes one consideration I hadn&rsquo;t thought of (auth refresh, edge case in the schema, a Swift concurrency gotcha).</p>
+
+<p>The tenth time, the response is a bad plan and I push back. Pushing back on Claude&rsquo;s first answer is the most underrated skill in this whole workflow.</p>
+
+<h3>Have Claude implement the smallest slice</h3>
+
+<p>Not the whole feature. The smallest slice that runs end-to-end and demonstrates the working principle. For a new screen, that&rsquo;s the data model + a hardcoded view + the navigation hook. For a backend service, it&rsquo;s the route + the simplest possible handler + a curl command that proves it works.</p>
+
+<p>The slice is wrong half the time. That&rsquo;s fine. It&rsquo;s wrong fast, on a 50-line surface area instead of a 500-line one.</p>
+
+<h3>Run it, observe, decide</h3>
+
+<p>Build in Xcode. Tap the button. Read the output. This is the part that AI&mdash;driven workflows skip and I think they suffer for it. <strong>You have to actually run the thing.</strong> Most of the bugs Claude introduces are visible in the first 30 seconds of human interaction. None of them are visible in the diff.</p>
+
+<h3>Iterate in 5&ndash;15 minute increments</h3>
+
+<p>Each ask is small. <em>&ldquo;The login button is firing twice on slow networks.&rdquo;</em> Not <em>&ldquo;Build the login flow.&rdquo;</em> The big asks produce big diffs which are hard to review and harder to undo. The small asks produce small diffs which I can read line-by-line in 90 seconds.</p>
+
+<h2>The hard rules</h2>
+
+<ul>
+  <li><strong>I read every diff.</strong> Even the ones I asked for. Especially the ones that look right.</li>
+  <li><strong>I run the tests after every commit.</strong> Tests are non-negotiable on a codebase one person owns.</li>
+  <li><strong>I do not ask Claude to write the architecture.</strong> The architecture is mine. Claude executes within it.</li>
+  <li><strong>I do not let Claude touch the App Store metadata, the entitlements, or the App ID config.</strong> These are the places where mistakes are expensive and silent.</li>
+  <li><strong>I commit at every working state.</strong> Even broken-but-stable. I want to be able to <code>git reset --hard</code> without thinking.</li>
+</ul>
+
+<h2>The hard-won lessons</h2>
+
+<h3>SwiftUI confuses Claude in specific ways</h3>
+
+<p>State management across view boundaries, environment values, and the difference between <code>@State</code> and <code>@StateObject</code>: Claude&rsquo;s answers here are 70% correct, which is the worst kind of wrong. The 30% that&rsquo;s subtly broken will burn you on shipping day. I review SwiftUI state changes line by line.</p>
+
+<h3>Async/await is fine; Combine is sometimes a trap</h3>
+
+<p>Claude writes good async/await code. Claude writes Combine code that compiles and does roughly what you asked, but in a way that creates retain cycles you find six months later. I avoid asking Claude to use Combine.</p>
+
+<h3>The Xcode project file is dangerous</h3>
+
+<p>If Claude touches <code>project.pbxproj</code>, I read every byte of the diff. The places merges go wrong are exactly the places I cannot afford merges to go wrong.</p>
+
+<h2>The output</h2>
+
+<p>CarCampro shipped to the App Store in four months. Solo. The app is 32k lines of Swift, 60% of which I wrote by hand and 40% of which Claude wrote with my review. The bugs in production track with the parts I wrote &mdash; not because Claude is better, but because the small-slice loop catches Claude&rsquo;s mistakes before they ship.</p>
+
+<p>The headline is the loop, not the assistant. The assistant is interchangeable. The discipline of small slices, real running, and reading every diff is what makes the thing work.</p>
+    </div>
+    <a href="../index.html#writing" class="article__back">← All writing</a>
+  </article>
+</main>
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="../assets/vv-logo.png" alt="Viral Ventures" style="height: 120px; width: auto; max-width: 220px; object-fit: contain; object-position: left top;" />
+      <div class="footer__brand__sub">A studio for software that ships · Est. 2021</div>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Studio</div>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#process">Process</a>
+      <a href="../index.html#writing">Writing</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Connect</div>
+      <a href="mailto:hello@viralventures.dev">hello@viralventures.dev</a>
+      <a href="https://github.com/jwillz7667">GitHub</a>
+      <a href="../index.html#contact">Start a project</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+    <div class="footer__col">
+      <div class="footer__col__h">Studio</div>
+      <a href="#">Minneapolis · MN</a>
+      <a href="#">America/Chicago</a>
+      <a href="#">Q3 — 1 of 2 slots</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 Viral Ventures LLC</span>
+    <span>Principal · Justin Williams</span>
+    <span>v2.0.0 — Apr 2026</span>
+  </div>
+</footer>
+<script>
+(function() {
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('mobile-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }));
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('reveal--in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

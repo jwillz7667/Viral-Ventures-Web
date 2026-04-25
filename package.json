@@ -1,0 +1,45 @@
+{
+  "name": "viral-ventures-web",
+  "version": "1.0.0",
+  "description": "Public marketing site for Viral Ventures LLC — a one-person studio building polished iOS apps, web apps, and AI prototypes.",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "Justin Williams <hello@viralventures.dev>",
+  "homepage": "https://viralventures.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jwillz7667/Viral-Ventures-Web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jwillz7667/Viral-Ventures-Web/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "preview": "vercel",
+    "deploy": "vercel --prod",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "npm run typecheck && npm run format:check",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{html,css,ts,js,json,md,yml,yaml}": "prettier --write"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "@vercel/node": "^3.2.8",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.5",
+    "prettier": "^3.3.0",
+    "typescript": "^5.4.5",
+    "vercel": "^34.2.0"
+  }
+}

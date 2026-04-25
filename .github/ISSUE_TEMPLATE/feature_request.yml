@@ -1,0 +1,38 @@
+name: Feature request
+description: Propose a change in scope or behavior.
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or awkward today? Be concrete.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should happen instead? Include rough sketches or copy if you have them.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches you weighed and why you ruled them out.
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope guardrails
+      description: Confirm this proposal stays inside the project's stated scope.
+      options:
+        - label: Does not require porting to a framework (Next.js, React, etc.)
+          required: true
+        - label: Does not require a new design system (Tailwind, etc.)
+          required: true
+        - label: Does not add a runtime dependency without strong justification
+          required: true
