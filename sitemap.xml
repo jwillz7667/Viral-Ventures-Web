@@ -3,7 +3,9 @@
   <url><loc>https://viralventures.dev/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://viralventures.dev/products/promptomize</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://viralventures.dev/products/proestimate</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://viralventures.dev/products/carcampro</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://viralventures.dev/products/piggly</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://viralventures.dev/products/interview-ace</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://viralventures.dev/products/myautowhiz</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://viralventures.dev/writing/llm-prompts-leaving-accuracy</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://viralventures.dev/writing/shipping-ios-solo-claude-code</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://viralventures.dev/writing/rag-production-checklist</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>

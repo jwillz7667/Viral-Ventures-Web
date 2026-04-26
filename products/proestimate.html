@@ -61,30 +61,27 @@
   <article class="article">
     <div class="article__kicker">Product · 02 / Computer vision</div>
     <h1 class="article__h1">ProEstimate AI.</h1>
-    <p class="article__lede">Point a phone at a kitchen. Get a remodel render and a cost estimate in under two seconds.</p>
-    <div class="article__meta">
-      <span><b style="color: var(--accent); font-weight: 600; font-family: var(--font-display); font-size: 14px;">1.8s</b>&nbsp;&middot;&nbsp;Avg quote time</span><span><b style="color: var(--accent); font-weight: 600; font-family: var(--font-display); font-size: 14px;">±8%</b>&nbsp;&middot;&nbsp;Estimate variance vs. contractor</span><span><b style="color: var(--accent); font-weight: 600; font-family: var(--font-display); font-size: 14px;">4.7★</b>&nbsp;&middot;&nbsp;App Store rating</span><span><b style="color: var(--accent); font-weight: 600; font-family: var(--font-display); font-size: 14px;">37%</b>&nbsp;&middot;&nbsp;Lead-to-quote conversion</span>
-    </div>
-    <div style="margin-bottom: 60px;"><img src="../assets/screenshot-proestimate.png" alt="ProEstimate AI screenshot showing the AI remodel render in a real kitchen" loading="lazy" /></div>
+    <p class="article__lede">Point a phone at a room. Get an AI-rendered remodel and a line-itemed estimate, built for contractors and homeowners.</p>
+    <div style="margin-bottom: 60px;"><img src="../assets/proestimate/hero-after-estimate.webp" alt="ProEstimate AI before/after AI render with itemized estimate" loading="lazy" /></div>
     <div class="article__body">
       <h2>The problem</h2>
-<p>Homeowners want a remodel quote in 30 seconds. Contractors take 3–7 days to deliver one. That gap is where 80% of remodel leads die. The estimate is the bottleneck — and the bottleneck is mostly visual reasoning a phone can already do.</p>
+<p>Homeowners want a remodel preview and a ballpark price in seconds. Contractors take days to produce one. That gap is where most remodel leads die. The estimate is the bottleneck — and the bottleneck is mostly visual reasoning a phone can already do.</p>
 <h2>The product</h2>
-<p>Open the app. Point at the room. ProEstimate detects the room type, identifies the surfaces and fixtures it can reasonably touch, and produces a render of the proposed remodel plus a confidence-bounded cost estimate. Every estimate links back to verifiable line items priced from regional contractor data.</p>
+<p>Open the app. Point at the room. ProEstimate detects the room type, identifies the surfaces and fixtures it can reasonably touch, and produces a render of the proposed remodel plus a line-itemed cost estimate. Every estimate links back to verifiable items priced from regional contractor data.</p>
 <h2>How it works</h2>
-<ul><li><strong>Capture.</strong> ARKit + LiDAR (where available) for room dimensions; a multi-view convnet for surface segmentation.</li>
-<li><strong>Generation.</strong> A controlled diffusion pipeline conditioned on segmentation masks, target style, and budget tier.</li>
-<li><strong>Estimation.</strong> Detected surfaces × material costs × regional labor multipliers, with hot-pluggable contractor pricing tables.</li>
-<li><strong>Delivery.</strong> A shareable PDF with photo, render, line-item costs, and a CTA to book the contractor that priced it.</li></ul>
+<ul><li><strong>Capture.</strong> The user takes a photo of the room they want to remodel.</li>
+<li><strong>Generation.</strong> The photo, a target style, and a budget tier go to Google's <em>Nano Banana</em> image model via the Gemini API, which returns a remodel render of the same room.</li>
+<li><strong>Estimation.</strong> The detected scope of work feeds a pricing model with regional labor and material adjustments.</li>
+<li><strong>Delivery.</strong> A shareable preview with the before/after, line-item costs, and a follow-up path to a contractor in the area.</li></ul>
 <h2>The hard parts</h2>
-<p>Two were genuinely hard: <strong>(1)</strong> producing renders that look like the room you actually scanned (not a stock kitchen), which required training a LoRA on 4,000 in-app captures with style targets; and <strong>(2)</strong> getting the cost variance under ±10% versus a real contractor quote, which we solved by partnering with three regional contractors who feed us live pricing in exchange for the leads.</p>
+<p>Two were genuinely hard: <strong>(1)</strong> getting Nano Banana to render a remodel of <em>this</em> room — not a stock kitchen — which is mostly prompt engineering and reference framing; and <strong>(2)</strong> producing estimates that hold up against a real contractor quote, which involves regional pricing tables and tight scope boundaries.</p>
 <h2>Stack</h2>
-<ul><li>iOS: SwiftUI, ARKit, Vision, Core ML for on-device segmentation.</li>
-<li>Generation: Stable Diffusion XL + custom LoRA on Replicate; cold-start mitigated with predictive warm-up.</li>
-<li>Backend: FastAPI, Postgres + PostGIS for regional pricing, S3 for renders.</li>
-<li>Distribution: TestFlight cohorts → App Store, with RevenueCat for the subscription tiers.</li></ul>
+<ul><li>iOS: SwiftUI, native camera capture.</li>
+<li>Image generation: Google Gemini API — Nano Banana model.</li>
+<li>Backend: lightweight Python service in front of the model and the pricing tables.</li>
+<li>Distribution: App Store, with RevenueCat for the subscription tiers.</li></ul>
 <h2>Status</h2>
-<p>ProEstimate launched on the App Store in February 2026 and crossed 5,000 quotes in its first month. The contractor partner network is growing in two markets (Twin Cities, Austin); national rollout planned for Q4.</p>
+<p>ProEstimate is shipping on the App Store. Contractor partnerships are being added market by market.</p>
     </div>
     <a href="../index.html#products" class="article__back">← All products</a>
   </article>
@@ -110,17 +107,9 @@
       <a href="../privacy.html">Privacy</a>
       <a href="../terms.html">Terms</a>
     </div>
-    <div class="footer__col">
-      <div class="footer__col__h">Studio</div>
-      <a href="#">Minneapolis · MN</a>
-      <a href="#">America/Chicago</a>
-      <a href="#">Q3 — 1 of 2 slots</a>
-    </div>
   </div>
   <div class="footer__bottom">
     <span>© 2026 Viral Ventures LLC</span>
-    <span>Principal · Justin Williams</span>
-    <span>v2.0.0 — Apr 2026</span>
   </div>
 </footer>
 <script>
