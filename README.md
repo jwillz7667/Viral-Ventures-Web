@@ -2,7 +2,7 @@
 
 Public marketing site for **Viral Ventures LLC**, a one-person studio building polished iOS apps, web apps, and AI prototypes.
 
-- Live: https://viralventures.dev
+- Live: https://viral-ventures-llc.com
 - Stack: hand-written HTML / CSS / vanilla JS, one TypeScript serverless function
 - Hosted on: [Vercel](https://vercel.com)
 
@@ -68,11 +68,11 @@ Production deploys are automatic on push to `main` via the Vercel ↔ GitHub int
 
 Required environment variables (set in Vercel project settings → Environment Variables):
 
-| Name                 | Required | Purpose                                                                              |
-| -------------------- | -------- | ------------------------------------------------------------------------------------ |
-| `RESEND_API_KEY`     | optional | When set, `/api/inquiry` sends real email via Resend. When unset, it logs and 200s.  |
-| `INQUIRY_TO_EMAIL`   | optional | Recipient address. Default: `hello@viralventures.dev`.                               |
-| `INQUIRY_FROM_EMAIL` | optional | Verified sender for Resend. Default: `Viral Ventures <inquiries@viralventures.dev>`. |
+| Name                 | Required | Purpose                                                                                   |
+| -------------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`     | optional | When set, `/api/inquiry` sends real email via Resend. When unset, it logs and 200s.       |
+| `INQUIRY_TO_EMAIL`   | optional | Recipient address. Default: `hello@viral-ventures-llc.com`.                               |
+| `INQUIRY_FROM_EMAIL` | optional | Verified sender for Resend. Default: `Viral Ventures <inquiries@viral-ventures-llc.com>`. |
 
 ## Security
 

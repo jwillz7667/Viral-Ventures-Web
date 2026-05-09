@@ -44,8 +44,9 @@ function pruneBuckets(): void {
 
 async function sendViaResend(inquiry: Inquiry): Promise<{ ok: boolean; status: number }> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.INQUIRY_TO_EMAIL ?? 'hello@viralventures.dev';
-  const from = process.env.INQUIRY_FROM_EMAIL ?? 'Viral Ventures <inquiries@viralventures.dev>';
+  const to = process.env.INQUIRY_TO_EMAIL ?? 'hello@viral-ventures-llc.com';
+  const from =
+    process.env.INQUIRY_FROM_EMAIL ?? 'Viral Ventures <inquiries@viral-ventures-llc.com>';
 
   if (!apiKey) {
     console.log('[inquiry] log-only mode (RESEND_API_KEY unset)', {

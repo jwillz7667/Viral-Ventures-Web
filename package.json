@@ -4,8 +4,8 @@
   "description": "Public marketing site for Viral Ventures LLC — a one-person studio building polished iOS apps, web apps, and AI prototypes.",
   "private": true,
   "license": "UNLICENSED",
-  "author": "Justin Williams <hello@viralventures.dev>",
-  "homepage": "https://viralventures.dev",
+  "author": "Justin Williams <hello@viral-ventures-llc.com>",
+  "homepage": "https://viral-ventures-llc.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jwillz7667/Viral-Ventures-Web.git"

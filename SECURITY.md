@@ -3,10 +3,10 @@
 ## Reporting a vulnerability
 
 If you find a security issue in this repository or in the deployed site at
-`https://viralventures.dev`, please report it privately. Do not open a public
+`https://viral-ventures-llc.com`, please report it privately. Do not open a public
 GitHub issue.
 
-**Email:** `security@viralventures.dev` (preferred) or `hello@viralventures.dev`
+**Email:** `security@viral-ventures-llc.com` (preferred) or `hello@viral-ventures-llc.com`
 
 Please include:
 
@@ -23,7 +23,7 @@ through resolution.
 
 In scope:
 
-- The deployed site at `viralventures.dev` and any subdomain.
+- The deployed site at `viral-ventures-llc.com` and any subdomain.
 - The `/api/inquiry` serverless endpoint.
 - Source code in this repository.
 

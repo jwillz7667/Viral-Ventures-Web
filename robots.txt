@@ -5,4 +5,4 @@ Disallow: /scraps/
 Disallow: /debug/
 Disallow: /api/
 
-Sitemap: https://viralventures.dev/sitemap.xml
+Sitemap: https://viral-ventures-llc.com/sitemap.xml

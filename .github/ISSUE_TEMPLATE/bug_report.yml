@@ -12,7 +12,7 @@ body:
     attributes:
       label: Where
       description: URL or file path where you saw the bug.
-      placeholder: https://viralventures.dev/products/promptomize
+      placeholder: https://viral-ventures-llc.com/products/promptomize
     validations:
       required: true
 
