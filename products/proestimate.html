@@ -59,7 +59,7 @@
 </nav>
 <main id="main">
   <article class="article">
-    <div class="article__kicker">Product · 01 / Computer vision</div>
+    <div class="article__kicker">Product · 01 / AI image</div>
     <h1 class="article__h1">ProEstimate AI.</h1>
     <p class="article__lede">Point a phone at a room. Get an AI-rendered remodel and a line-itemed estimate, built for contractors and homeowners.</p>
     <div style="margin-bottom: 60px;"><img src="../assets/proestimate/hero-after-estimate.webp" alt="ProEstimate AI before/after AI render with itemized estimate" width="900" height="1957" loading="lazy" style="width:100%; height:auto; border-radius:6px;" /></div>
@@ -116,24 +116,17 @@
 (function() {
   const toggle = document.getElementById('menu-toggle');
   const nav = document.getElementById('mobile-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      nav.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    }));
-  }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('reveal--in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  if (!toggle || !nav) return;
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }));
 })();
 </script>
 </body>
