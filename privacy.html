@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0F2944" />
 <title>Privacy Policy | Viral Ventures</title>
-<meta name="description" content="How Viral Ventures LLC collects, uses, shares, and protects personal data on viral-ventures-llc.com and across our products — Promptomize, ProEstimate AI, Piggly, Interview Ace, and MyAutoWhiz." />
+<meta name="description" content="How Viral Ventures LLC collects, uses, shares, and protects personal data on viral-ventures-llc.com and across our products." />
 <meta name="author" content="Justin Williams · Viral Ventures LLC" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://viral-ventures-llc.com/privacy" />
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
 <link rel="stylesheet" href="vv.css" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy","url":"https://viral-ventures-llc.com/privacy","description":"How Viral Ventures LLC collects, uses, shares, and protects personal data on viral-ventures-llc.com and across our products.","inLanguage":"en","datePublished":"2026-05-09","dateModified":"2026-05-09","isPartOf":{"@type":"WebSite","name":"Viral Ventures","url":"https://viral-ventures-llc.com/"},"publisher":{"@type":"Organization","name":"Viral Ventures LLC","url":"https://viral-ventures-llc.com/","email":"hello@viral-ventures-llc.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy","url":"https://viral-ventures-llc.com/privacy","description":"How Viral Ventures LLC collects, uses, shares, and protects personal data on viral-ventures-llc.com and across our products.","inLanguage":"en","datePublished":"2026-05-09","dateModified":"2026-06-29","isPartOf":{"@type":"WebSite","name":"Viral Ventures","url":"https://viral-ventures-llc.com/"},"publisher":{"@type":"Organization","name":"Viral Ventures LLC","url":"https://viral-ventures-llc.com/","email":"hello@viral-ventures-llc.com"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -59,13 +59,13 @@
 </nav>
 <main id="main">
   <article class="article">
-    <div class="article__kicker">Last updated · 09 May 2026</div>
+    <div class="article__kicker">Last updated · 29 June 2026</div>
     <h1 class="article__h1">Privacy Policy</h1>
-    <p class="article__lede">How Viral Ventures LLC handles personal data on this website and across our products — Promptomize, ProEstimate AI, Piggly, Interview Ace, and MyAutoWhiz.</p>
+    <p class="article__lede">How Viral Ventures LLC handles personal data on this website and across our products — ProEstimate AI, Promptomize, Gold Wave Casino, Armature, MiniDB, Piggly, Interview Ace, and MyAutoWhiz.</p>
     <div class="article__meta">
-      <span>Effective 09 May 2026</span>
+      <span>Effective 29 June 2026</span>
       <span>·</span>
-      <span>Version 2.0</span>
+      <span>Version 2.1</span>
     </div>
     <div class="article__body">
 
@@ -102,7 +102,7 @@
 <p>This policy applies to:</p>
 <ul>
   <li>The Site, including the inquiry form on the homepage and the static content under <code>/products</code> and <code>/writing</code> on <code>viral-ventures-llc.com</code>.</li>
-  <li>Our products: <strong>Promptomize</strong>, <strong>ProEstimate AI</strong>, <strong>Piggly</strong>, <strong>Interview Ace</strong>, and <strong>MyAutoWhiz</strong>.</li>
+  <li>Our products: <strong>ProEstimate AI</strong>, <strong>Promptomize</strong>, <strong>Gold Wave Casino</strong>, <strong>Armature</strong>, <strong>MiniDB</strong>, <strong>Piggly</strong>, <strong>Interview Ace</strong>, and <strong>MyAutoWhiz</strong>.</li>
   <li>Email and other communications you send us, including project inquiries, support requests, and bug reports.</li>
 </ul>
 <p>This policy does <em>not</em> cover:</p>
@@ -124,22 +124,23 @@
 <p>The Site does not run analytics, advertising trackers, social-media pixels, or session-replay tools. It loads webfont assets from Google Fonts (see <a href="#cookies">Section 13</a>).</p>
 
 <h3>3.2 Promptomize</h3>
-<p>Promptomize is a supervised model that rewrites prompts and projects accuracy lift on a held-out evaluation set.</p>
+<p>Promptomize is a prompt-enhancement platform across iOS, web, and an enterprise API. It rewrites a raw prompt for a target modality (text, image, video, audio, code, or 3D) and routes it to a chosen AI provider.</p>
 <ul>
-  <li><strong>Account data</strong> (where applicable): name, work email, organization name, billing address.</li>
-  <li><strong>Workspace content</strong>: prompts you submit, evaluation tuples (input + golden output) you upload, candidate rewrites, and the scores produced against your eval set.</li>
-  <li><strong>API credentials</strong> for the LLM backends you choose to evaluate against (for example, OpenAI, Anthropic, Google, or self-hosted endpoints). These are stored encrypted at rest and used only to run the evaluations you initiate.</li>
-  <li><strong>Operational telemetry</strong>: request timings, error codes, and aggregate cache-hit metrics. This telemetry is keyed on workspace identifiers and excludes the content of prompts and evaluation data.</li>
+  <li><strong>Account data</strong>: name, email, and (for enterprise or web billing) organization name and billing address.</li>
+  <li><strong>Prompt content and outputs</strong>: the prompts you submit, the enhanced prompts produced, and the generated results returned to you. To deliver the feature, prompt content is sent to the third-party AI provider selected for the request (see <a href="#subprocessors">Section 6</a>).</li>
+  <li><strong>Subscription data</strong>: for web and enterprise plans, customer and payment-status records from our payment processor (Stripe); for the iOS app, an Apple ID-linked subscription receipt and StoreKit 2 transaction identifiers. We do not receive full card numbers.</li>
+  <li><strong>Operational telemetry</strong>: request timings, error codes, and aggregate quota and rate-limit counters, keyed on account identifiers and excluding prompt content.</li>
 </ul>
-<p>You may treat workspace content as &ldquo;business confidential&rdquo;; we do so by default. We do not use your prompts, evaluations, or API outputs to train Promptomize or any other model unless you separately and affirmatively opt in to a research program.</p>
+<p>We treat your prompt content as confidential. We do not use your prompts or outputs to train any model, and the AI providers we route to are used under their API data-handling terms (which, for the providers we use, exclude training on API content by default).</p>
 
 <h3>3.3 ProEstimate AI</h3>
-<p>ProEstimate AI lets you photograph a room and receive an AI render of a proposed remodel along with a line-itemed cost estimate.</p>
+<p>ProEstimate AI lets you photograph a room and receive an AI render of a proposed remodel, a line-itemed cost estimate, and a branded proposal and invoice.</p>
 <ul>
-  <li><strong>Photos and video frames</strong> you capture for an estimate, including camera metadata necessary for room and surface detection.</li>
-  <li><strong>Project metadata</strong>: room type, target style, budget tier, optional location data (city or ZIP) used to apply regional labor and material pricing.</li>
-  <li><strong>Render and estimate outputs</strong>: the AI-generated image and the line-item cost breakdown returned to you.</li>
-  <li><strong>Account and subscription data</strong> (Apple ID-linked subscription receipt, RevenueCat user identifier, transaction history). Apple holds your payment instrument; we do not receive credit-card numbers.</li>
+  <li><strong>Photos</strong> you capture for an estimate. To generate the remodel render, a photo is sent to our image provider (PiAPI&rsquo;s Nano Banana Pro, with Google Gemini as a fallback); line-item suggestions are produced via Google Gemini (see <a href="#subprocessors">Section 6</a>).</li>
+  <li><strong>Project metadata</strong>: room type, target quality tier, and the estimate line items you edit.</li>
+  <li><strong>Proposal and invoice data</strong>: the recipient details a contractor enters to send a proposal or invoice (for example, a client&rsquo;s name and email), proposal approval status, and payment/overdue status for invoices.</li>
+  <li><strong>Render and estimate outputs</strong>: the AI-generated image and the cost breakdown returned to you.</li>
+  <li><strong>Account and subscription data</strong>: an account identifier, an Apple ID-linked subscription receipt, and StoreKit 2 transaction identifiers. Apple holds your payment instrument; we do not receive credit-card numbers.</li>
   <li><strong>Diagnostic data</strong>: app crash logs and basic device information (model, OS version) where you have permitted iOS to share them with developers.</li>
 </ul>
 
@@ -172,11 +173,33 @@
   <li><strong>Subscription data</strong>: Apple ID-linked subscription receipt and StoreKit 2 transaction identifiers.</li>
 </ul>
 
-<h3>3.7 Categories of personal information (CCPA / CPRA)</h3>
-<p>For California residents, the personal information we have collected in the past twelve months falls into the following CCPA/CPRA categories: <strong>identifiers</strong> (name, email, account ID, IP address); <strong>internet or other electronic network activity information</strong> (server logs, app diagnostic events); <strong>commercial information</strong> (subscription receipts and transaction identifiers); <strong>audio, visual, or similar information</strong> (room photos for ProEstimate AI, voice recordings for Interview Ace, vehicle audio for MyAutoWhiz); <strong>professional information</strong> (target role and experience level for Interview Ace); and <strong>inferences</strong> drawn from the above to deliver the requested feature (for example, audio classifications). We do not collect Social Security numbers, government IDs, precise geolocation, biometric identifiers, health records, or financial-account numbers.</p>
+<h3>3.7 Gold Wave Casino</h3>
+<p>Gold Wave Casino is a credit-based gaming platform with a back-office console for operators and a player-facing arcade. The platform may be operated directly by Viral Ventures or licensed to a third-party operator. <strong>Where a licensed operator runs a deployment, that operator is the controller of player data and its own privacy notice governs; Viral Ventures acts as a service provider/processor.</strong> Where Viral Ventures operates a deployment, this policy applies and the categories below describe what we process.</p>
+<ul>
+  <li><strong>Account data</strong>: username, email, role within the operator hierarchy, and authentication data.</li>
+  <li><strong>Identity-verification (KYC) data</strong>: in the compliance mode, where required by law, identity-verification information (which may include a government-issued ID and a selfie or proof of age/residence) collected and checked through a specialized third-party identity-verification provider. We retain verification status and the minimum records needed to evidence compliance.</li>
+  <li><strong>Credit and transaction records</strong>: the double-entry credit ledger, purchases, gameplay results, and settlement records. The platform accounts in credits; <strong>real money is kept off-platform</strong>, and any cash payment, where offered, is handled by a third-party payment processor that holds the payment instrument.</li>
+  <li><strong>Gameplay, device, and anti-fraud data</strong>: game session activity, IP address, device and coarse location signals used for security, fraud prevention, and geo-eligibility checks.</li>
+</ul>
+<p>Gold Wave Casino is intended for adults (18+, or the higher age required by your jurisdiction) and is not offered where prohibited. Because gaming and anti-money-laundering rules can require extended retention, KYC and transaction records may be kept for the periods those laws and our operator agreements specify (see <a href="#retention">Section 9</a>).</p>
+
+<h3>3.8 Armature</h3>
+<p>Armature is a desktop authoring tool for 2D game visuals, currently in development and not generally available. It stores your project documents locally on your computer in its own file format.</p>
+<ul>
+  <li><strong>Local project files</strong>: created and stored on your device. We do not receive your project files.</li>
+  <li><strong>Optional diagnostic data</strong>: if you opt in, crash reports and basic environment information to help us fix defects.</li>
+  <li><strong>License/activation data</strong>: if and when Armature is distributed under a license, a license key and activation record.</li>
+</ul>
+<p>If we later add accounts, cloud sync, or other features that transmit personal data to us, we will update this policy before that processing begins.</p>
+
+<h3>3.9 MiniDB</h3>
+<p>MiniDB is open-source database-engine software that you run yourself. Running MiniDB processes only the data you load into it, on infrastructure you control; <strong>we do not receive that data</strong>. If you contact us about MiniDB (for example, through a GitHub issue or email), we process the contact details and the content of your message under <a href="#data-collected">Section 3.1</a>.</p>
+
+<h3>3.10 Categories of personal information (CCPA / CPRA)</h3>
+<p>For California residents, the personal information we have collected in the past twelve months falls into the following CCPA/CPRA categories: <strong>identifiers</strong> (name, email, account ID, IP address); <strong>internet or other electronic network activity information</strong> (server logs, app diagnostic events, gameplay and session activity); <strong>commercial information</strong> (subscription receipts, transaction identifiers, and, for Gold Wave Casino, credit-ledger and purchase records); <strong>audio, visual, or similar information</strong> (room photos for ProEstimate AI, voice recordings for Interview Ace, vehicle audio for MyAutoWhiz); <strong>professional information</strong> (target role and experience level for Interview Ace); and <strong>inferences</strong> drawn from the above to deliver the requested feature (for example, audio classifications). For a Gold Wave Casino deployment operated by us, we may also process <strong>sensitive personal information</strong> for identity verification (which can include a government-issued identifier) solely to meet legal know-your-customer and anti-fraud obligations; we do not use it to infer characteristics or for any secondary purpose. Outside of that regulated identity-verification context, we do not collect Social Security numbers, government IDs, precise geolocation, biometric identifiers, or health records, and in no case do we store full financial-account or card numbers.</p>
 
 <h2 id="sources">4. Where data comes from</h2>
-<p>We collect data from three sources: directly from you (form submissions, account creation, content you choose to upload or record); automatically (server logs, anti-abuse signals, opt-in diagnostic telemetry); and from a small number of service providers acting on our behalf (for example, payment status from Apple via RevenueCat for ProEstimate AI). We do not buy personal data from data brokers and we do not enrich profiles from third-party sources.</p>
+<p>We collect data from three sources: directly from you (form submissions, account creation, content you choose to upload or record); automatically (server logs, anti-abuse signals, opt-in diagnostic telemetry); and from a small number of service providers acting on our behalf (for example, subscription status from Apple via StoreKit 2, payment status from Stripe, and identity-verification results from a KYC provider for Gold Wave Casino). We do not buy personal data from data brokers and we do not enrich profiles from third-party sources.</p>
 
 <h2 id="purposes">5. Why we process data and our lawful basis</h2>
 <p>We process personal data only for the purposes listed below. For users in the European Economic Area, the United Kingdom, and Switzerland, the right-hand column states the GDPR/UK GDPR lawful basis we rely on.</p>
@@ -196,12 +219,14 @@
   <li><strong>Vercel Inc.</strong> &mdash; hosts the Site and runs our serverless functions. Receives request logs and inquiry-form submissions in transit.</li>
   <li><strong>Resend, Inc.</strong> &mdash; transactional email provider used to deliver inquiry-form submissions to our inbox. Receives the contents of the inquiry as the email body.</li>
   <li><strong>Google LLC (Google Fonts)</strong> &mdash; serves the Poppins, Manrope, and JetBrains Mono webfont files. May receive your IP address and user-agent as part of standard CDN logs.</li>
-  <li><strong>Apple Inc.</strong> &mdash; App Store distribution, App Store Connect, StoreKit 2 purchase processing, and (where you enable it) crash reporting. Apple is the seller of record for App Store transactions.</li>
-  <li><strong>RevenueCat, Inc.</strong> &mdash; subscription state and entitlement management for ProEstimate AI. Receives App Store subscription receipts and a pseudonymous user identifier.</li>
-  <li><strong>Google LLC (Gemini API, &ldquo;Nano Banana&rdquo; image model)</strong> &mdash; used by ProEstimate AI to generate the remodel render from your room photo and prompt.</li>
+  <li><strong>Apple Inc.</strong> &mdash; App Store distribution, App Store Connect, StoreKit 2 purchase processing, and (where you enable it) crash reporting. Apple is the seller of record for App Store transactions and handles in-app subscriptions for our iOS apps.</li>
+  <li><strong>Stripe, Inc.</strong> &mdash; payment processing for Promptomize web and enterprise plans. Receives billing and payment-status data; holds the payment instrument so we do not.</li>
+  <li><strong>AI model providers (DeepSeek, Anthropic (Claude), OpenAI, Google)</strong> &mdash; Promptomize routes an enhanced prompt to the provider selected for the request. Content is processed under each provider&rsquo;s API data-handling terms and, for the providers we use, is not used to train their models by default.</li>
+  <li><strong>PiAPI</strong> &mdash; generative image rendering (Nano Banana Pro) for ProEstimate AI.</li>
+  <li><strong>Google LLC (Gemini API)</strong> &mdash; image-rendering fallback and line-item estimation for ProEstimate AI, and one of the model providers Promptomize can route to.</li>
   <li><strong>OpenAI, L.L.C. (Realtime API)</strong> &mdash; used by Interview Ace to power the live voice interviewer, transcription, and per-answer scoring. Audio and transcript data are processed under OpenAI&rsquo;s API data-handling terms and are not used to train OpenAI models.</li>
-  <li><strong>Modal Labs, Inc.</strong> &mdash; GPU compute for Promptomize&rsquo;s rewrite endpoints.</li>
-  <li><strong>Cloud database and object-storage providers</strong> &mdash; encrypted-at-rest persistence for product backends. We use reputable infrastructure providers under standard data processing terms.</li>
+  <li><strong>Identity-verification (KYC) and payment providers</strong> &mdash; for a Gold Wave Casino deployment operated by us, a specialized identity-verification provider performs know-your-customer checks and a payment processor handles any cash transactions. Each receives only the data needed for its function.</li>
+  <li><strong>Hosting, database, and object-storage providers (including Railway, Vercel, and Cloudflare R2)</strong> &mdash; encrypted-at-rest persistence and compute for product backends and web apps, under standard data processing terms.</li>
 </ul>
 <p>We may add or replace subprocessors as our infrastructure evolves. If we make a material change to the categories of subprocessors used for a Product, we will update this section. A current subprocessor list and copies of the relevant data processing terms are available on request to <a href="mailto:privacy@viral-ventures-llc.com">privacy@viral-ventures-llc.com</a>.</p>
 
@@ -224,11 +249,13 @@
 <ul>
   <li><strong>Inquiry-form submissions</strong>: retained in our email archive for up to 24 months from receipt; thereafter deleted on a rolling basis.</li>
   <li><strong>Server logs</strong>: retained for up to 30 days, except where a longer period is required to investigate a security incident.</li>
-  <li><strong>Promptomize workspace content</strong>: retained for the life of the workspace and deleted within 30 days of workspace closure, subject to backup-rotation periods of up to 90 days.</li>
+  <li><strong>Promptomize prompts and outputs</strong>: retained for the life of your account and deleted within 30 days of account closure, subject to backup-rotation periods of up to 90 days.</li>
   <li><strong>ProEstimate AI photos and outputs</strong>: photos are retained for the life of the project on your account; you can delete a project at any time, and deleted projects are purged from primary storage within 30 days.</li>
   <li><strong>Piggly synced data</strong> (only if you enable sync): retained for the life of your account; deleted within 30 days of account closure.</li>
   <li><strong>Interview Ace recordings, transcripts, and study plans</strong>: retained for the life of your account; you can delete an individual session at any time, and deleted sessions are purged within 30 days.</li>
   <li><strong>MyAutoWhiz audio recordings and per-vehicle history</strong>: retained for the life of the vehicle profile; you can delete a recording or a vehicle at any time, and deleted records are purged within 30 days.</li>
+  <li><strong>Gold Wave Casino account, KYC, and transaction records</strong>: where we operate a deployment, account and gameplay data are retained for the life of the account; identity-verification and transaction records may be retained longer where gaming and anti-money-laundering laws or operator agreements require it (commonly several years after the account closes).</li>
+  <li><strong>Armature and MiniDB</strong>: these run on your own device or infrastructure; we hold no product data for them, only any support correspondence you send (retained with inquiry data above).</li>
   <li><strong>Subscription and tax records</strong>: retained for at least seven (7) years to meet tax-recordkeeping obligations.</li>
 </ul>
 <p>Encrypted backups follow standard rotation schedules and are overwritten in the ordinary course; a record may persist in a backup for a short period after deletion from primary storage.</p>
@@ -291,8 +318,8 @@
 <p>The Site loads webfont CSS and woff2 files from Google Fonts. Google may receive your IP address and user-agent as part of standard CDN request logs. Google&rsquo;s handling of this information is governed by the Google Privacy Policy.</p>
 <p>Within our products:</p>
 <ul>
-  <li><strong>iOS apps</strong> (ProEstimate AI, Piggly, Interview Ace, MyAutoWhiz) use Apple-managed identifiers (for example, IDFV, the App Store account receipt) for legitimate operational purposes such as subscription entitlement and crash reporting. We do not use IDFA for advertising and we do not request App Tracking Transparency permission for cross-app tracking.</li>
-  <li><strong>Promptomize</strong> uses first-party cookies and local storage for authentication and session continuity. It does not use cookies for behavioral advertising.</li>
+  <li><strong>iOS apps</strong> (ProEstimate AI, Promptomize, Piggly, Interview Ace, MyAutoWhiz) use Apple-managed identifiers (for example, IDFV, the App Store account receipt) for legitimate operational purposes such as subscription entitlement and crash reporting. We do not use IDFA for advertising and we do not request App Tracking Transparency permission for cross-app tracking.</li>
+  <li><strong>Web apps</strong> (Promptomize and Gold Wave Casino) use first-party cookies and local storage for authentication and session continuity. They do not use cookies for behavioral advertising.</li>
 </ul>
 
 <h2 id="dnt-gpc">14. Do Not Track and Global Privacy Control</h2>
@@ -350,7 +377,7 @@
   <div class="footer__bottom">
     <span>© 2026 Viral Ventures LLC</span>
     <span>Principal · Justin Williams</span>
-    <span>v2.0.0 — May 2026</span>
+    <span>v2.1.0 — Jun 2026</span>
   </div>
 </footer>
 <script>
