@@ -4,20 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0F2944" />
-<title>ProEstimate AI — Point, remodel, quote in seconds | Viral Ventures</title>
-<meta name="description" content="ProEstimate AI uses on-device computer vision and generative rendering to deliver photorealistic remodel previews and accurate cost estimates in under two seconds." />
+<title>ProEstimate AI — Photo to remodel render, estimate, and invoice | Viral Ventures</title>
+<meta name="description" content="ProEstimate AI turns a single job-site photo into a photoreal remodel render and a line-itemed estimate, then a branded proposal and invoice. Shipping on the App Store for iOS." />
 <meta name="author" content="Justin Williams · Viral Ventures LLC" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<link rel="canonical" href="https://viral-ventures-llc.com/products/proestimate.html" />
+<link rel="canonical" href="https://viral-ventures-llc.com/products/proestimate" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="ProEstimate AI — Point, remodel, quote in seconds | Viral Ventures" />
-<meta property="og:description" content="ProEstimate AI uses on-device computer vision and generative rendering to deliver photorealistic remodel previews and accurate cost estimates in under two seconds." />
-<meta property="og:url" content="https://viral-ventures-llc.com/products/proestimate.html" />
+<meta property="og:title" content="ProEstimate AI — Photo to remodel render, estimate, and invoice | Viral Ventures" />
+<meta property="og:description" content="Turn a single job-site photo into a photoreal remodel render, a line-itemed estimate, and a branded proposal and invoice. Shipping on the App Store for iOS." />
+<meta property="og:url" content="https://viral-ventures-llc.com/products/proestimate" />
 <meta property="og:image" content="https://viral-ventures-llc.com/assets/vv-logo.png" />
 <meta property="og:site_name" content="Viral Ventures" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="ProEstimate AI — Point, remodel, quote in seconds | Viral Ventures" />
-<meta name="twitter:description" content="ProEstimate AI uses on-device computer vision and generative rendering to deliver photorealistic remodel previews and accurate cost estimates in under two seconds." />
+<meta name="twitter:title" content="ProEstimate AI — Photo to remodel render, estimate, and invoice | Viral Ventures" />
+<meta name="twitter:description" content="Turn a job-site photo into a remodel render, estimate, proposal, and invoice. Shipping on the App Store." />
 <meta name="twitter:image" content="https://viral-ventures-llc.com/assets/vv-logo.png" />
 <link rel="icon" type="image/png" href="../assets/vv-logo.png" />
 <link rel="apple-touch-icon" href="../assets/vv-logo.png" />
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
 <link rel="stylesheet" href="../vv.css" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ProEstimate AI","description":"ProEstimate AI uses on-device computer vision and generative rendering to deliver photorealistic remodel previews and accurate cost estimates in under two seconds.","applicationCategory":"BusinessApplication","operatingSystem":"iOS","creator":{"@type":"Organization","name":"Viral Ventures LLC"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ProEstimate AI","description":"An iOS app that turns a job-site photo into a photoreal remodel render, a line-itemed estimate, and a branded proposal and invoice.","applicationCategory":"BusinessApplication","operatingSystem":"iOS","creator":{"@type":"Organization","name":"Viral Ventures LLC"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -59,29 +59,29 @@
 </nav>
 <main id="main">
   <article class="article">
-    <div class="article__kicker">Product · 02 / Computer vision</div>
+    <div class="article__kicker">Product · 01 / Computer vision</div>
     <h1 class="article__h1">ProEstimate AI.</h1>
     <p class="article__lede">Point a phone at a room. Get an AI-rendered remodel and a line-itemed estimate, built for contractors and homeowners.</p>
-    <div style="margin-bottom: 60px;"><img src="../assets/proestimate/hero-after-estimate.webp" alt="ProEstimate AI before/after AI render with itemized estimate" loading="lazy" /></div>
+    <div style="margin-bottom: 60px;"><img src="../assets/proestimate/hero-after-estimate.webp" alt="ProEstimate AI before/after AI render with itemized estimate" width="900" height="1957" loading="lazy" style="width:100%; height:auto; border-radius:6px;" /></div>
     <div class="article__body">
       <h2>The problem</h2>
 <p>Homeowners want a remodel preview and a ballpark price in seconds. Contractors take days to produce one. That gap is where most remodel leads die. The estimate is the bottleneck — and the bottleneck is mostly visual reasoning a phone can already do.</p>
 <h2>The product</h2>
-<p>Open the app. Point at the room. ProEstimate detects the room type, identifies the surfaces and fixtures it can reasonably touch, and produces a render of the proposed remodel plus a line-itemed cost estimate. Every estimate links back to verifiable items priced from regional contractor data.</p>
+<p>Open the app and point at the room. ProEstimate produces a photoreal before/after render of the proposed remodel, auto-suggests the material and labor line items, and turns the result into a branded proposal and invoice the contractor can send for approval — all from a single photo.</p>
 <h2>How it works</h2>
-<ul><li><strong>Capture.</strong> The user takes a photo of the room they want to remodel.</li>
-<li><strong>Generation.</strong> The photo, a target style, and a budget tier go to Google's <em>Nano Banana</em> image model via the Gemini API, which returns a remodel render of the same room.</li>
-<li><strong>Estimation.</strong> The detected scope of work feeds a pricing model with regional labor and material adjustments.</li>
-<li><strong>Delivery.</strong> A shareable preview with the before/after, line-item costs, and a follow-up path to a contractor in the area.</li></ul>
+<ul><li><strong>Capture.</strong> The user takes a photo of the room they want to remodel and picks a quality tier.</li>
+<li><strong>Generation.</strong> The photo goes to a multi-provider image pipeline — PiAPI's <em>Nano Banana Pro</em> as the primary model, with Google Gemini as an automatic fallback — which returns a remodel render of the same room.</li>
+<li><strong>Estimation.</strong> Google Gemini suggests material and labor line items scaled to the project type, which become the editable estimate.</li>
+<li><strong>Delivery.</strong> A shareable proposal link with the before/after and line items, client approval tokens, and full invoicing with partial payments and overdue tracking.</li></ul>
 <h2>The hard parts</h2>
-<p>Two were genuinely hard: <strong>(1)</strong> getting Nano Banana to render a remodel of <em>this</em> room — not a stock kitchen — which is mostly prompt engineering and reference framing; and <strong>(2)</strong> producing estimates that hold up against a real contractor quote, which involves regional pricing tables and tight scope boundaries.</p>
+<p>Two were genuinely hard: <strong>(1)</strong> multi-provider image orchestration — a runtime abstraction with transparent fallback, so a provider outage never reaches the user; and <strong>(2)</strong> server-authoritative entitlements — StoreKit 2 with credit consumption enforced on the server and revoked on refund, with refresh-token reuse detection that drops every session on the account if a token is replayed.</p>
 <h2>Stack</h2>
-<ul><li>iOS: SwiftUI, native camera capture.</li>
-<li>Image generation: Google Gemini API — Nano Banana model.</li>
-<li>Backend: lightweight Python service in front of the model and the pricing tables.</li>
-<li>Distribution: App Store, with RevenueCat for the subscription tiers.</li></ul>
+<ul><li>iOS: Swift 6, SwiftUI, StoreKit 2.</li>
+<li>Image and estimation: PiAPI Nano Banana Pro (primary) and Google Gemini (fallback) for rendering; Gemini for line-item estimation.</li>
+<li>Backend: Node.js, TypeScript, Express, Prisma, PostgreSQL, and Redis.</li>
+<li>Distribution: App Store, with a 7-day trial and monthly or annual subscriptions; English and Spanish.</li></ul>
 <h2>Status</h2>
-<p>ProEstimate is shipping on the App Store. Contractor partnerships are being added market by market.</p>
+<p>ProEstimate AI is shipping on the App Store for iPhone and iPad. The backend runs on Railway with managed PostgreSQL and Redis.</p>
     </div>
     <a href="../index.html#products" class="article__back">← All products</a>
   </article>
