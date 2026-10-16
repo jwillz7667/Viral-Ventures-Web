@@ -39,7 +39,7 @@
     "husky": "^9.0.11",
     "lint-staged": "^15.2.5",
     "prettier": "^3.3.0",
-    "typescript": "^5.4.5",
+    "typescript": "^6.0.3",
     "vercel": "^34.2.0"
   }
 }
